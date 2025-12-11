@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Books</title>
+    <link rel="stylesheet" href="/style.css">  
+</head>
+<body>
+
+<br>
+    <h1>Library Book List</h1>
+
+    
+
+    <table>
+        <thead>
+            <tr>
+                <th>BookID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Quantity</th>
+                <th>Available</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% books.forEach(book => { %>
+                <tr>
+                    <td><%= book.BookID %></td>
+                    <td><%= book.Title %></td>
+                    <td><%= book.Author %></td>
+                    <td><%= book.ISBN %></td>
+                    <td><%= book.Quantity %></td>
+                    <td><%= book.Available %></td>
+
+                    <td>
+                        <% if(book.Available > 0){ %>
+                            <span class="status available">Available</span>
+                        <% } else { %>
+                            <span class="status unavailable">Out of Stock</span>
+                        <% } %>
+                    </td>
+                    
+                   
+                    <% if (Role === "admin") { %>
+                    <td>
+                        <form action="/books/<%= book.BookID %>/edit-quantity" method="get">
+                            <button>Edit</button>
+                        </form>
+                    </td>
+                    
+                    <td>
+                        <form action="/books/<%= book.BookID %>?_method=DELETE" method="POST">
+                            <button>Delete</button>
+                        </form>
+                    </td>
+                    <% } else { %>
+                             <td>
+                        <form action="/member/<%= book.BookID %>/borrow" method="POST">
+                            <button>Borrow</button>
+                        </form>
+                    </td>
+
+                        <% } %>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

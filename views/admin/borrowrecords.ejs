@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Borrow Records</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+        }
+
+        .page-wrapper {
+            min-height: calc(100vh - 70px);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .table-container {
+            background: white;
+            width: 100%;
+            max-width: 1200px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #002b80;
+            font-size: 1.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        thead {
+            background: #0d6efd;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f3f6ff;
+        }
+
+        tbody tr:hover {
+            background-color: #e7eeff;
+            transition: 0.2s;
+        }
+
+        th {
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-size: 0.8rem;
+        }
+
+        .no-records {
+            text-align: center;
+            font-weight: 600;
+            color: #777;
+            padding: 20px;
+        }
+
+        .status-pending {
+            background: #ffc107;
+            color: #002b80;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-returned {
+            background: #198754;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .table-container {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ Keep your NAVBAR above this -->
+
+    <div class="page-wrapper">
+        <div class="table-container">
+
+            <h1>Borrow Records</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Borrow ID</th>
+                        <th>Member Name</th>
+                        <th>Email</th>
+                        <th>Book Title</th>
+                        <th>Borrow Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (records.length === 0) { %>
+                        <tr>
+                            <td colspan="7" class="no-records">No Records Found</td>
+                        </tr>
+                    <% } %>
+
+                    <% records.forEach(r => { %>
+                        <tr>
+                            <td><%= r.BorrowID %></td>
+                            <td><%= r.MemberName %></td>
+                            <td><%= r.Email %></td>
+                            <td><strong><%= r.BookTitle %></strong></td>
+                            <td><%= r.BorrowDate.toISOString().split("T")[0] %></td>
+                            <td>
+                                <% if (r.ReturnDate) { %>
+                                    <%= r.ReturnDate.toISOString().split("T")[0] %>
+                                <% } else { %>
+                                    <span class="status-pending">Not Returned</span>
+                                <% } %>
+                            </td>
+                            <td>
+                                <% if (r.ReturnDate) { %>
+                                    <span class="status-returned">Returned</span>
+                                <% } else { %>
+                                    <span class="status-pending">Pending</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }) %>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</body>
+</html>

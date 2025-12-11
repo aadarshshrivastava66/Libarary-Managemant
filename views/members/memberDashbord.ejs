@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Member Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Styling -->
+    <style>
+        body {
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: auto;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(90deg, #ffc107, #ffb300);
+            color: #002b80;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 15px 20px;
+        }
+
+        .card-body-custom {
+            background: white;
+            padding: 25px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+       
+
+        .table thead {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f5ff;
+        }
+
+        .btn-return {
+            background: #dc3545;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 6px 14px;
+        }
+
+        .btn-return:hover {
+            background: #bb2d3b;
+        }
+
+        .no-books {
+            text-align: center;
+            color: #666;
+            font-weight: 600;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="dashboard-title">Member Dashboard</div>
+
+    <!-- Member Info -->
+    <div class="card">
+        <div class="card-header-custom">Member Information</div>
+        <div class="card-body-custom">
+
+            <div class="info-grid">
+                <div class="info-box"><strong>Name:</strong> <%= member.Name %></div>
+                <div class="info-box"><strong>Member ID:</strong> <%= member.MemberID %></div>
+                <div class="info-box"><strong>Email:</strong> <%= member.Email %></div>
+                <div class="info-box"><strong>Phone:</strong> <%= member.Phone %></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Issued Books -->
+    <div class="card">
+        <div class="card-header-custom">Currently Issued Books</div>
+        <div class="card-body-custom">
+
+            <% if (!books || books.length === 0) { %>
+                <div class="no-books">No books currently issued.</div>
+            <% } else { %>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Fine</th>
+                            <th class="text-center">Return</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% books.forEach(book => { %>
+                        <tr>
+                            <td><strong><%= book.Title %></strong></td>
+                            <td><%= new Date(book.BorrowDate).toLocaleDateString() %></td>
+                            <td>
+                                <%= book.Fine > 0 ? "₹" + book.Fine : "No Fine" %>
+                            </td>
+                            <td class="text-center">
+                                <form action="/member/<%= book.BorrowID %>/return" method="POST">
+                                    <button class="btn btn-sm btn-return">Return</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+            <% } %>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<nav class="navbar  navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+
+    <a class="navbar-brand">Library</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse  navbar-collapse " id="mainNav">
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+        
+
+        <% if (Role === "admin") { %>
+            <li class="nav-item"><a class="nav-link" href="/books">Books</a></li>
+           
+            <li class="nav-item"><a class="nav-link" href="/admin/dashboard">Admin Dashboard</a></li>
+        <% } %>
+
+        <% if (Role === "member") { %>
+            <li class="nav-item"><a class="nav-link" href="/books">Books</a></li>
+            <li class="nav-item"><a class="nav-link" href="/member/dashboard/<%= MemberID %>">Dashboard</a></li>
+        <% } %>
+      </ul>
+
+      <ul class="navbar-nav">
+        <% if (MemberID) { %>
+          <li class="nav-item"><a class="nav-link" href="/member/logout">Logout</a></li>
+            
+        <% } %>
+      </ul>
+
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      padding-top: 40px;
+      color: white;
+      font-size: 32px;
+    }
+
+    /* Apply to your rows and columns */
+    .row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 60px; /* space below heading */
+    }
+
+    /* Column card styling */
+    .col-6 {
+      background-color: #ffffff;
+      border: 2px solid #0056b3;
+      border-radius: 15px;
+      padding: 40px 30px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 86, 179, 0.15);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .col-6:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 86, 179, 0.25);
+    }
+
+    /* Headings inside column */
+    .col-6 h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #002b80;
+      border-bottom: 3px solid #ffc107;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Form and button styling */
+    .col-6 form {
+      margin-top: 20px;
+    }
+
+    .col-6 button {
+      background-color: #ffc107;
+      color: #053afd;
+      font-weight: 700;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      width: 100%;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .col-6 button:hover {
+      background-color: #ffb300;
+      color: #fff;
+    }
+
+    /* Optional outer card wrapper */
+    .card {
+      background-color: rgb(241, 235, 235);
+      text-align: center;
+      margin: 30px auto;
+      width: fit-content;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .col-6 {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Admin Dashboard</h1>
+
+  <div class="row">
+
+    <div class="col-6">
+      <h2>Borrow Records</h2>
+      <form action="/admin/dashboard/borrow" method="get">
+        <button>Check Details</button>
+      </form>
+    </div>
+
+    <div class="col-6">
+      <h2>Add Book</h2>
+      <form action="/books/new" method="get">
+        <button>Add Book</button>
+      </form>
+    </div>
+
+    <div class="col-6">
+      <h2>Add Members</h2>
+      <form action="/admin/addmember" method="get">
+        <button>Add Member</button>
+      </form>
+    </div>
+
+    <div class="col-6">
+      <h2>All Members</h2>
+      <form action="/admin/allmembers" method="get">
+        <button>Members List</button>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>
+
+   

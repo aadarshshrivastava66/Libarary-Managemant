@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Member</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ✅ This prevents navbar from breaking */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+        }
+
+        /* ✅ This keeps content below navbar */
+        .page-wrapper {
+            min-height: calc(100vh - 70px);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #002b80;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #0d6efd;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #0d6efd;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #084298;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ Your NAVBAR stays above this safely -->
+
+    <div class="page-wrapper">
+        <div class="form-container">
+
+            <h1>Add New Member</h1>
+
+            <form action="/admin/newmember" method="POST">
+
+                <label>Member ID</label>
+                <input type="text" name="MemberID" required>
+
+                <label>Name</label>
+                <input type="text" name="Name" required>
+
+                <label>Email</label>
+                <input type="email" name="Email" required>
+
+                <label>Phone</label>
+                <input type="text" name="Phone" required>
+
+                <label>Password</label>
+                <input type="password" name="Password" required>
+
+                <label>Role</label>
+                <select name="Role">
+                    <option value="member">Member</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <button type="submit">Add Member</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>
